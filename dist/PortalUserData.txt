@@ -1,0 +1,2 @@
+2026-1-60-066, Sahoss Khan, 1234, 2026-1-60-066@ewubd.edu, 01778030482, CSE, Student
+2026-1-60-030, Muktadir Sarkar, 1234, 2026-1-60-030@ewubd.edu, 01778030422, EEE, Admin
