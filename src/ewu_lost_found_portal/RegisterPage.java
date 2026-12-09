@@ -54,6 +54,7 @@ public class RegisterPage extends javax.swing.JFrame {
         jLabel10 = new javax.swing.JLabel();
         deptVAR = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
+        jButton3 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("REGISTER - LOST FOUND PORTAL");
@@ -140,6 +141,12 @@ public class RegisterPage extends javax.swing.JFrame {
         jLabel11.setForeground(new java.awt.Color(0, 0, 153));
         jLabel11.setText("Dept:");
 
+        jButton3.setBackground(new java.awt.Color(153, 0, 0));
+        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jButton3.setText("Exit");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -147,22 +154,7 @@ public class RegisterPage extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2)
                     .addComponent(jLabel1)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel8)
-                            .addComponent(jLabel9)
-                            .addComponent(jLabel10)
-                            .addComponent(jLabel11))
-                        .addGap(24, 24, 24)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(uidVAR, javax.swing.GroupLayout.DEFAULT_SIZE, 401, Short.MAX_VALUE)
-                            .addComponent(nameVAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(emailVAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(contactVAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(deptVAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addGroup(jPanel1Layout.createSequentialGroup()
                             .addComponent(jButton1)
@@ -183,7 +175,26 @@ public class RegisterPage extends javax.swing.JFrame {
                                     .addGap(18, 18, 18)
                                     .addComponent(op2VAR)))
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(jLabel6))))
+                            .addComponent(jLabel6)))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                            .addComponent(jLabel2)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 162, Short.MAX_VALUE)
+                            .addComponent(jButton3))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel3)
+                                .addComponent(jLabel8)
+                                .addComponent(jLabel9)
+                                .addComponent(jLabel10)
+                                .addComponent(jLabel11))
+                            .addGap(24, 24, 24)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(uidVAR, javax.swing.GroupLayout.DEFAULT_SIZE, 401, Short.MAX_VALUE)
+                                .addComponent(nameVAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(emailVAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(contactVAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(deptVAR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addContainerGap(35, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -192,7 +203,9 @@ public class RegisterPage extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton3))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -229,7 +242,7 @@ public class RegisterPage extends javax.swing.JFrame {
                         .addComponent(jLabel7)
                         .addComponent(jButton2))
                     .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(43, Short.MAX_VALUE))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -282,28 +295,35 @@ if (op1VAR.isSelected()) {
 }
 
 if (name.isEmpty() || uid.isEmpty() || pass.isEmpty() || email.isEmpty() || contact.isEmpty() || dept.isEmpty()) {
-    JOptionPane.showMessageDialog(this, "All fields must be filled out!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-    return;
-}
+        JOptionPane.showMessageDialog(this, "All fields must be filled out!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
 
-if (user.isEmpty()) {
-    JOptionPane.showMessageDialog(this, "Please select a User Role (Student / Admin)!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-    return;
-}
-if (pass.length() < 4) {
-    JOptionPane.showMessageDialog(this, "Password must be at least 4 characters long!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-    return;
-}
+    if (name.contains(",") || uid.contains(",") || pass.contains(",") || email.contains(",") || contact.contains(",") || dept.contains(",")) {
+        JOptionPane.showMessageDialog(this, "Commas (,) are not allowed in any field!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
 
-if (!email.contains("@") || !email.contains(".")) {
-    JOptionPane.showMessageDialog(this, "Please enter a valid email address!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-    return;
-}
+    if (user.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please select a User Role (Student / Admin)!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
 
-if (!contact.matches("\\d{11}")) { 
-    JOptionPane.showMessageDialog(this, "Contact number must be 11 digits!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-    return;
-}
+    if (pass.length() < 4) {
+        JOptionPane.showMessageDialog(this, "Password must be at least 4 characters long!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    if (!email.contains("@") || !email.contains(".")) {
+        JOptionPane.showMessageDialog(this, "Please enter a valid email address!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    if (!contact.matches("\\d{11}")) {
+        JOptionPane.showMessageDialog(this, "Contact number must be 11 digits!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+    
 try (FileWriter f = new FileWriter("PortalUserData.txt", true)) {
     f.write(uid + ", " + name + ", " + pass + ", " + email + ", " + contact + ", " + dept + ", " + user + "\n");
     nameVAR.setText("");
@@ -321,6 +341,10 @@ try (FileWriter f = new FileWriter("PortalUserData.txt", true)) {
     JOptionPane.showMessageDialog(this, "Something went wrong! Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
 }        
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+     this.dispose();
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -354,6 +378,7 @@ try (FileWriter f = new FileWriter("PortalUserData.txt", true)) {
     private javax.swing.JTextField emailVAR;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

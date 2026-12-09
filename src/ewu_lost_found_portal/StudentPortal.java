@@ -38,43 +38,27 @@ public StudentPortal() {
         loadLostData();
       
 }
- public StudentPortal(String loggedInUid) {
-    initComponents();
+public StudentPortal(String loggedInUid) {
+        initComponents();
         model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
         this.currentUid = loggedInUid;
         loadUserProfile(loggedInUid);
         loadLostData();
         jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
-    @Override
-    public void mouseClicked(java.awt.event.MouseEvent evt) {
-        jTable1MouseClicked(evt);
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
     }
-});
-        
-}
  
  private void clearFields() {
         itemVAR.setText("");
         dateVAR.setText("");
         placeVAR.setText("");
     }
- private void saveAllTableToFile() {
-        try (FileWriter writer = new FileWriter("lostDATA.txt", false)) {
-            for (int i = 0; i < model.getRowCount(); i++) {
-                String uid = model.getValueAt(i, 0).toString();
-                String item = model.getValueAt(i, 1).toString();
-                String date = model.getValueAt(i, 2).toString();
-                String place = model.getValueAt(i, 3).toString();
-                String status = model.getValueAt(i, 4).toString();
-                writer.write(uid + "," + item + "," + date + "," + place + "," + status + "\n");
-            }
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "File Saving Error");
-        }
-    }
-
-    private void loadLostData() {
+ private void loadLostData() {
         File file = new File("lostDATA.txt");
         if (!file.exists()) {
             return;
@@ -88,8 +72,12 @@ public StudentPortal() {
                 }
                 String[] data = line.split(",", -1);
                 if (data.length >= 5) {
+                    String rowUid = data[0].trim();
+                    if (!currentUid.isEmpty() && !rowUid.equalsIgnoreCase(currentUid)) {
+                        continue;
+                    }
                     model.addRow(new Object[]{
-                        data[0].trim(),
+                        rowUid,
                         data[1].trim(),
                         data[2].trim(),
                         data[3].trim(),
@@ -99,6 +87,48 @@ public StudentPortal() {
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "File Loading Error");
+        }
+    }
+
+    private void saveAllTableToFile() {
+        File file = new File("lostDATA.txt");
+        java.util.List<String> otherUsersLines = new java.util.ArrayList<>();
+
+        if (file.exists()) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (line.trim().isEmpty()) {
+                        continue;
+                    }
+                    String[] data = line.split(",", -1);
+                    if (data.length >= 1) {
+                        String rowUid = data[0].trim();
+                        if (currentUid.isEmpty() || !rowUid.equalsIgnoreCase(currentUid)) {
+                            otherUsersLines.add(line);
+                        }
+                    }
+                }
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(this, "File Reading Error");
+                return;
+            }
+        }
+
+        try (FileWriter writer = new FileWriter(file, false)) {
+            for (String otherLine : otherUsersLines) {
+                writer.write(otherLine + "\n");
+            }
+            for (int i = 0; i < model.getRowCount(); i++) {
+                String uid = model.getValueAt(i, 0).toString();
+                String item = model.getValueAt(i, 1).toString();
+                String date = model.getValueAt(i, 2).toString();
+                String place = model.getValueAt(i, 3).toString();
+                String status = model.getValueAt(i, 4).toString();
+                writer.write(uid + "," + item + "," + date + "," + place + "," + status + "\n");
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "File Saving Error");
         }
     }
     private void refreshData() {
