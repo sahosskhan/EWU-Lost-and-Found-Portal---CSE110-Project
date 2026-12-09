@@ -1,2 +1,3 @@
 admin123, Muktadir Sarkar Siam, 1234, msk@ewubd.edu, 01778030482, Admin, Admin
 sahoss123, Sahoss Khan, 1234, sahos@ewubd.edu, 01558345116, CSE, Student
+user999, Ramim, 1234, ramim@ewubd.com, 12345678901, EEE, Student
