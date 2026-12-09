@@ -23,33 +23,36 @@ import javax.swing.table.DefaultTableModel;
  * @author Sahoss Khan
  */
 public class AdminPortal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminPortal.class.getName());
-   private String currentUid = "";
-private String currentName = "";
-private String currentEmail = "";
-private String currentContact = "";
-private String currentDept = "";
-private String currentRole = "";
-DefaultTableModel model;
+    private String currentUid = "";
+    private String currentName = "";
+    private String currentEmail = "";
+    private String currentContact = "";
+    private String currentDept = "";
+    private String currentRole = "";
+    DefaultTableModel model;
+
     /**
      * Creates new form AdminPortal
      */
     public AdminPortal() {
-      initComponents();
+        initComponents();
         model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
         loadLostData();
     }
-     public AdminPortal(String loggedInUid) {
-initComponents();
+
+    public AdminPortal(String loggedInUid) {
+        initComponents();
         model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
         this.currentUid = loggedInUid;
         loadUserProfile(loggedInUid);
-        loadLostData();        
-}
-     private void loadLostData() {
+        loadLostData();
+    }
+
+    private void loadLostData() {
         File file = new File("lostDATA.txt");
         if (!file.exists()) {
             return;
@@ -76,7 +79,8 @@ initComponents();
             JOptionPane.showMessageDialog(this, "File Loading Error");
         }
     }
-     private void saveAllTableToFile() {
+
+    private void saveAllTableToFile() {
         try (FileWriter writer = new FileWriter("lostDATA.txt", false)) {
             for (int i = 0; i < model.getRowCount(); i++) {
                 String uid = model.getValueAt(i, 0).toString();
@@ -90,14 +94,16 @@ initComponents();
             JOptionPane.showMessageDialog(this, "File Saving Error");
         }
     }
+
     private void refreshData() {
-    if (model == null) {
-        model = (DefaultTableModel) jTable1.getModel();
+        if (model == null) {
+            model = (DefaultTableModel) jTable1.getModel();
+        }
+        jTable1.clearSelection();
+        jTextField1.setText("");
+        loadLostData();
     }
-    jTable1.clearSelection();
-    jTextField1.setText("");
-    loadLostData();
-}
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -282,7 +288,7 @@ initComponents();
                             .addComponent(jButton2)
                             .addComponent(jButton6)))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(150, Short.MAX_VALUE))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -293,14 +299,15 @@ initComponents();
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 666, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 538, Short.MAX_VALUE)
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 //serch btn
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-    String search = jTextField1.getText().trim().toLowerCase();
+        String search = jTextField1.getText().trim().toLowerCase();
         if (search.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please enter UID, item, place, or status to search");
             return;
@@ -345,8 +352,8 @@ initComponents();
     }//GEN-LAST:event_jButton2ActionPerformed
 //refresh code
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-       refreshData();
-    JOptionPane.showMessageDialog(this, "Data Refreshed");
+        refreshData();
+        JOptionPane.showMessageDialog(this, "Data Refreshed");
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
@@ -354,23 +361,23 @@ initComponents();
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-               loginPage m = new loginPage();
-                    m.setVisible(true);
-                    this.dispose();
+        loginPage m = new loginPage();
+        m.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
         String time = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm:ss a"));
-    MessageFormat h = new MessageFormat("EWU LOST FOUND PORTAL LIVE REPORT");
-    MessageFormat f = new MessageFormat("Printed On: " + time + "");
+        MessageFormat h = new MessageFormat("EWU LOST FOUND PORTAL LIVE REPORT");
+        MessageFormat f = new MessageFormat("Printed On: " + time + "");
 
-    try {
-        jTable1.print(JTable.PrintMode.FIT_WIDTH, h, f);
-    } catch (PrinterException e) {
-        JOptionPane.showMessageDialog(this, "Print Error");
-    }
+        try {
+            jTable1.print(JTable.PrintMode.FIT_WIDTH, h, f);
+        } catch (PrinterException e) {
+            JOptionPane.showMessageDialog(this, "Print Error");
+        }
     }//GEN-LAST:event_jButton6ActionPerformed
-private void loadUserProfile(String targetUid) {
+    private void loadUserProfile(String targetUid) {
         try {
             File f = new File("PortalUserData.txt");
             if (!f.exists()) {
@@ -384,17 +391,29 @@ private void loadUserProfile(String targetUid) {
                 if (uid.isEmpty()) {
                     continue;
                 }
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String name = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String pass = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String email = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String contact = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String dept = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String role = s.next().replace("\r", "").trim();
 
                 if (uid.equalsIgnoreCase(targetUid)) {
@@ -418,6 +437,7 @@ private void loadUserProfile(String targetUid) {
             javax.swing.JOptionPane.showMessageDialog(this, "Failed to load user info!");
         }
     }
+
     /**
      * @param args the command line arguments
      */

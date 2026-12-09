@@ -12,7 +12,7 @@ import java.io.FileWriter;
  * @author Sahoss Khan
  */
 public class RegisterPage extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegisterPage.class.getName());
 
     /**
@@ -273,77 +273,77 @@ public class RegisterPage extends javax.swing.JFrame {
     }//GEN-LAST:event_op2VARActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        loginPage l=new loginPage();
+        loginPage l = new loginPage();
         l.setVisible(true);
         this.dispose();
 
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
- String name = nameVAR.getText().trim();
-String uid = uidVAR.getText().trim();
-String pass = new String(passVAR.getPassword()).trim(); 
-String email = emailVAR.getText().trim();
-String contact = contactVAR.getText().trim();
-String dept = deptVAR.getText().trim();
+        String name = nameVAR.getText().trim();
+        String uid = uidVAR.getText().trim();
+        String pass = new String(passVAR.getPassword()).trim();
+        String email = emailVAR.getText().trim();
+        String contact = contactVAR.getText().trim();
+        String dept = deptVAR.getText().trim();
 
-String user = "";
-if (op1VAR.isSelected()) {
-    user = op1VAR.getText().trim();
-} else if (op2VAR.isSelected()) {
-    user = op2VAR.getText().trim();
-}
+        String user = "";
+        if (op1VAR.isSelected()) {
+            user = op1VAR.getText().trim();
+        } else if (op2VAR.isSelected()) {
+            user = op2VAR.getText().trim();
+        }
 
-if (name.isEmpty() || uid.isEmpty() || pass.isEmpty() || email.isEmpty() || contact.isEmpty() || dept.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "All fields must be filled out!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
+        if (name.isEmpty() || uid.isEmpty() || pass.isEmpty() || email.isEmpty() || contact.isEmpty() || dept.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "All fields must be filled out!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
-    if (name.contains(",") || uid.contains(",") || pass.contains(",") || email.contains(",") || contact.contains(",") || dept.contains(",")) {
-        JOptionPane.showMessageDialog(this, "Commas (,) are not allowed in any field!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
+        if (name.contains(",") || uid.contains(",") || pass.contains(",") || email.contains(",") || contact.contains(",") || dept.contains(",")) {
+            JOptionPane.showMessageDialog(this, "Commas (,) are not allowed in any field!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
-    if (user.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Please select a User Role (Student / Admin)!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
+        if (user.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please select a User Role (Student / Admin)!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
-    if (pass.length() < 4) {
-        JOptionPane.showMessageDialog(this, "Password must be at least 4 characters long!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
+        if (pass.length() < 4) {
+            JOptionPane.showMessageDialog(this, "Password must be at least 4 characters long!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
-    if (!email.contains("@") || !email.contains(".")) {
-        JOptionPane.showMessageDialog(this, "Please enter a valid email address!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
+        if (!email.contains("@") || !email.contains(".")) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid email address!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
-    if (!contact.matches("\\d{11}")) {
-        JOptionPane.showMessageDialog(this, "Contact number must be 11 digits!", "Validation Error", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
-    
-try (FileWriter f = new FileWriter("PortalUserData.txt", true)) {
-    f.write(uid + ", " + name + ", " + pass + ", " + email + ", " + contact + ", " + dept + ", " + user + "\n");
-    nameVAR.setText("");
-    uidVAR.setText("");
-    passVAR.setText("");
-    emailVAR.setText("");
-    contactVAR.setText("");
-    deptVAR.setText("");
-    buttonGroup1.clearSelection(); 
-    JOptionPane.showMessageDialog(this, "Registration Complete as " + user + "!");
-         loginPage l=new loginPage();
-        l.setVisible(true);
-        this.dispose();
-} catch (Exception e) {
-    JOptionPane.showMessageDialog(this, "Something went wrong! Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
-}        
+        if (!contact.matches("\\d{11}")) {
+            JOptionPane.showMessageDialog(this, "Contact number must be 11 digits!", "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try (FileWriter f = new FileWriter("PortalUserData.txt", true)) {
+            f.write(uid + ", " + name + ", " + pass + ", " + email + ", " + contact + ", " + dept + ", " + user + "\n");
+            nameVAR.setText("");
+            uidVAR.setText("");
+            passVAR.setText("");
+            emailVAR.setText("");
+            contactVAR.setText("");
+            deptVAR.setText("");
+            buttonGroup1.clearSelection();
+            JOptionPane.showMessageDialog(this, "Registration Complete as " + user + "!");
+            loginPage l = new loginPage();
+            l.setVisible(true);
+            this.dispose();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Something went wrong! Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-     this.dispose();
+        this.dispose();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     /**

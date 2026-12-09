@@ -13,7 +13,7 @@ import javax.swing.JOptionPane;
  * @author Sahoss Khan
  */
 public class loginPage extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(loginPage.class.getName());
 
     /**
@@ -219,7 +219,7 @@ public class loginPage extends javax.swing.JFrame {
     }//GEN-LAST:event_op2VARActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-         RegisterPage l=new RegisterPage();
+        RegisterPage l = new RegisterPage();
         l.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
@@ -229,65 +229,77 @@ public class loginPage extends javax.swing.JFrame {
     }//GEN-LAST:event_uidVARActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-String username = uidVAR.getText().trim();
-    String password = new String(passVAR.getPassword()).trim();
+        String username = uidVAR.getText().trim();
+        String password = new String(passVAR.getPassword()).trim();
 
-    String user = "";
-    if (op1VAR.isSelected()) {
-        user = op1VAR.getText().trim();
-    } else if (op2VAR.isSelected()) {
-        user = op2VAR.getText().trim();
-    }
-
-    boolean found = false;
-
-    if (username.isEmpty() || password.isEmpty() || user.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "UID, Password and User Type should not be Empty");
-    } else {
-        try {
-            File f = new File("PortalUserData.txt");
-            Scanner s = new Scanner(f);
-            s.useDelimiter("[,\n]");
-
-            while (s.hasNext()) {
-                String uid = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
-                String name = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
-                String pass = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
-                String email = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
-                String contact = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
-                String dept = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
-                String role = s.next().replace("\r", "").trim();
-
-                if (uid.equals(username) && pass.equals(password) && role.equalsIgnoreCase(user)) {
-                    found = true;
-                    break;
-                }
-            }
-            s.close();
-
-            if (found) {
-                if (user.equalsIgnoreCase("Student")) {
-                    StudentPortal m = new StudentPortal(username);
-                    m.setVisible(true);
-                    this.dispose();
-                } else if (user.equalsIgnoreCase("Admin")) {
-                    AdminPortal m = new AdminPortal(username);
-                    m.setVisible(true);
-                    this.dispose();
-                }
-            } else {
-                JOptionPane.showMessageDialog(this, "Wrong UID, Password or User Type");
-            }
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Something Wrong!! Plz Try Again");
+        String user = "";
+        if (op1VAR.isSelected()) {
+            user = op1VAR.getText().trim();
+        } else if (op2VAR.isSelected()) {
+            user = op2VAR.getText().trim();
         }
-       }
+
+        boolean found = false;
+
+        if (username.isEmpty() || password.isEmpty() || user.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "UID, Password and User Type should not be Empty");
+        } else {
+            try {
+                File f = new File("PortalUserData.txt");
+                Scanner s = new Scanner(f);
+                s.useDelimiter("[,\n]");
+
+                while (s.hasNext()) {
+                    String uid = s.next().replace("\r", "").trim();
+                    if (!s.hasNext()) {
+                        break;
+                    }
+                    String name = s.next().replace("\r", "").trim();
+                    if (!s.hasNext()) {
+                        break;
+                    }
+                    String pass = s.next().replace("\r", "").trim();
+                    if (!s.hasNext()) {
+                        break;
+                    }
+                    String email = s.next().replace("\r", "").trim();
+                    if (!s.hasNext()) {
+                        break;
+                    }
+                    String contact = s.next().replace("\r", "").trim();
+                    if (!s.hasNext()) {
+                        break;
+                    }
+                    String dept = s.next().replace("\r", "").trim();
+                    if (!s.hasNext()) {
+                        break;
+                    }
+                    String role = s.next().replace("\r", "").trim();
+
+                    if (uid.equals(username) && pass.equals(password) && role.equalsIgnoreCase(user)) {
+                        found = true;
+                        break;
+                    }
+                }
+                s.close();
+
+                if (found) {
+                    if (user.equalsIgnoreCase("Student")) {
+                        StudentPortal m = new StudentPortal(username);
+                        m.setVisible(true);
+                        this.dispose();
+                    } else if (user.equalsIgnoreCase("Admin")) {
+                        AdminPortal m = new AdminPortal(username);
+                        m.setVisible(true);
+                        this.dispose();
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(this, "Wrong UID, Password or User Type");
+                }
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Something Wrong!! Plz Try Again");
+            }
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed

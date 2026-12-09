@@ -18,27 +18,28 @@ import javax.swing.table.DefaultTableModel;
  * @author Sahoss Khan
  */
 public class StudentPortal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StudentPortal.class.getName());
-   private String currentUid = "";
-private String currentName = "";
-private String currentEmail = "";
-private String currentContact = "";
-private String currentDept = "";
-private String currentRole = "";
- DefaultTableModel model;
+    private String currentUid = "";
+    private String currentName = "";
+    private String currentEmail = "";
+    private String currentContact = "";
+    private String currentDept = "";
+    private String currentRole = "";
+    DefaultTableModel model;
 
     /**
      * Creates new form StudentPortal
      */
-public StudentPortal() {
-    initComponents();
-    model = (DefaultTableModel) jTable1.getModel();
+    public StudentPortal() {
+        initComponents();
+        model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
         loadLostData();
-      
-}
-public StudentPortal(String loggedInUid) {
+
+    }
+
+    public StudentPortal(String loggedInUid) {
         initComponents();
         model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
@@ -52,13 +53,14 @@ public StudentPortal(String loggedInUid) {
             }
         });
     }
- 
- private void clearFields() {
+
+    private void clearFields() {
         itemVAR.setText("");
         dateVAR.setText("");
         placeVAR.setText("");
     }
- private void loadLostData() {
+
+    private void loadLostData() {
         File file = new File("lostDATA.txt");
         if (!file.exists()) {
             return;
@@ -131,14 +133,16 @@ public StudentPortal(String loggedInUid) {
             JOptionPane.showMessageDialog(this, "File Saving Error");
         }
     }
+
     private void refreshData() {
-    if (model == null) {
-        model = (DefaultTableModel) jTable1.getModel();
+        if (model == null) {
+            model = (DefaultTableModel) jTable1.getModel();
+        }
+        jTable1.clearSelection();
+        jTextField1.setText("");
+        loadLostData();
     }
-    jTable1.clearSelection();
-    jTextField1.setText("");
-    loadLostData();
-}
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -427,7 +431,7 @@ public StudentPortal(String loggedInUid) {
     }// </editor-fold>//GEN-END:initComponents
 //add code
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       String item = itemVAR.getText().trim();
+        String item = itemVAR.getText().trim();
         String date = dateVAR.getText().trim();
         String place = placeVAR.getText().trim();
 
@@ -445,12 +449,12 @@ public StudentPortal(String loggedInUid) {
             clearFields();
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "File Saving Error");
-        } 
-       
+        }
+
     }//GEN-LAST:event_jButton1ActionPerformed
 //delte code
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-       int viewRow = jTable1.getSelectedRow();
+        int viewRow = jTable1.getSelectedRow();
         if (viewRow == -1) {
             JOptionPane.showMessageDialog(this, "Please select an item to delete");
             return;
@@ -470,14 +474,14 @@ public StudentPortal(String loggedInUid) {
     }//GEN-LAST:event_jButton2ActionPerformed
 //edit code
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-      int viewRow = jTable1.getSelectedRow();
+        int viewRow = jTable1.getSelectedRow();
         if (viewRow == -1) {
             JOptionPane.showMessageDialog(this, "Please select an item to edit");
             return;
         }
 
         int row = jTable1.convertRowIndexToModel(viewRow);
-String rowUid = model.getValueAt(row, 0) == null ? "" : model.getValueAt(row, 0).toString();
+        String rowUid = model.getValueAt(row, 0) == null ? "" : model.getValueAt(row, 0).toString();
         if (!currentUid.isEmpty() && !rowUid.equalsIgnoreCase(currentUid)) {
             JOptionPane.showMessageDialog(this, "You can only edit your own posted item!");
             return;
@@ -501,24 +505,24 @@ String rowUid = model.getValueAt(row, 0) == null ? "" : model.getValueAt(row, 0)
 
 // TABLE ROW CLICK -> POPULATE FIELDS
     private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {
-      int viewRow = jTable1.getSelectedRow();
-    if (viewRow == -1) {
-        return;
-    }
-    int row = jTable1.convertRowIndexToModel(viewRow);
-    Object itemObj = model.getValueAt(row, 1);
-    Object dateObj = model.getValueAt(row, 2);
-    Object placeObj = model.getValueAt(row, 3);
-    itemVAR.setText(itemObj == null ? "" : itemObj.toString());
-    dateVAR.setText(dateObj == null ? "" : dateObj.toString());
-    placeVAR.setText(placeObj == null ? "" : placeObj.toString());
+        int viewRow = jTable1.getSelectedRow();
+        if (viewRow == -1) {
+            return;
+        }
+        int row = jTable1.convertRowIndexToModel(viewRow);
+        Object itemObj = model.getValueAt(row, 1);
+        Object dateObj = model.getValueAt(row, 2);
+        Object placeObj = model.getValueAt(row, 3);
+        itemVAR.setText(itemObj == null ? "" : itemObj.toString());
+        dateVAR.setText(dateObj == null ? "" : dateObj.toString());
+        placeVAR.setText(placeObj == null ? "" : placeObj.toString());
     }
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         jButton4ActionPerformed(evt);
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-     String search = jTextField1.getText().trim().toLowerCase();
+        String search = jTextField1.getText().trim().toLowerCase();
         if (search.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please enter item name, place, or UID to search");
             return;
@@ -542,18 +546,18 @@ String rowUid = model.getValueAt(row, 0) == null ? "" : model.getValueAt(row, 0)
     }//GEN-LAST:event_jButton4ActionPerformed
 //refresh btn
     private void RefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RefreshActionPerformed
-       refreshData();
-    JOptionPane.showMessageDialog(this, "Data Refreshed");
+        refreshData();
+        JOptionPane.showMessageDialog(this, "Data Refreshed");
     }//GEN-LAST:event_RefreshActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-     this.dispose();
+        this.dispose();
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
         loginPage m = new loginPage();
-                    m.setVisible(true);
-                    this.dispose();
+        m.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jButton6ActionPerformed
 
     /**
@@ -575,13 +579,14 @@ String rowUid = model.getValueAt(row, 0) == null ? "" : model.getValueAt(row, 0)
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-      
+
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new StudentPortal().setVisible(true));
     }
-private void loadUserProfile(String targetUid) {
+
+    private void loadUserProfile(String targetUid) {
         try {
             File f = new File("PortalUserData.txt");
             if (!f.exists()) {
@@ -595,17 +600,29 @@ private void loadUserProfile(String targetUid) {
                 if (uid.isEmpty()) {
                     continue;
                 }
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String name = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String pass = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String email = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String contact = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String dept = s.next().replace("\r", "").trim();
-                if (!s.hasNext()) break;
+                if (!s.hasNext()) {
+                    break;
+                }
                 String role = s.next().replace("\r", "").trim();
 
                 if (uid.equalsIgnoreCase(targetUid)) {
